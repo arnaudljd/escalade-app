@@ -42,6 +42,9 @@ export function AppProvider({ children, navigate }) {
     localStorage.setItem('escalade_gym', JSON.stringify(gymId))
   }
 
+  // Blocs appartenant à la salle sélectionnée
+  const gymBlocs = blocs.filter((b) => b.gymId === selectedGymId)
+
   const [userBlocStatuses, setUserBlocStatuses] = useState(() => {
     try {
       const stored = localStorage.getItem('escalade_statuses')
@@ -120,6 +123,7 @@ export function AppProvider({ children, navigate }) {
       value={{
         currentUser,
         blocs,
+        gymBlocs,
         userBlocStatuses,
         gyms: GYMS,
         selectedGym,

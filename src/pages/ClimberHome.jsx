@@ -3,26 +3,29 @@ import { useApp } from '../context/AppContext'
 import Header from '../components/Header'
 import BlocCard from '../components/BlocCard'
 import BlocFilters from '../components/BlocFilters'
+import GymFloorPlan from '../components/GymFloorPlan'
 
 function matchesLevel(level, filterKey) {
   const n = parseFloat(level)
   if (filterKey === 'easy') return n <= 4.9
-  if (filterKey === 'mid') return n >= 5 && n < 6.5
+  if (filterKey === 'mid')  return n >= 5 && n < 6.5
   if (filterKey === 'hard') return n >= 6.5
   return true
 }
 
 export default function ClimberHome() {
-  const { blocs, navigate, getUserStatusForBloc } = useApp()
-  const [filters, setFilters] = useState({ sector: '', level: '', color: '', myStatus: '' })
+  const { gymBlocs, selectedGym, navigate, getUserStatusForBloc, currentUser, userBlocStatuses } = useApp()
+  const [filters, setFilters]     = useState({ sector: '', level: '', color: '', myStatus: '' })
+  const [showPlan, setShowPlan]   = useState(true)
 
-  const today = new Date().toLocaleDateString('fr-FR', {
-    weekday: 'long',
-    day: 'numeric',
-    month: 'long',
-  })
+  const statuses  = userBlocStatuses[currentUser?.id] || {}
 
-  const filtered = blocs.filter((b) => {
+  /* Quand on clique sur un secteur du plan */
+  const handleSectorClick = (sector) => {
+    setFilters((prev) => ({ ...prev, sector: sector || '' }))
+  }
+
+  const filtered = gymBlocs.filter((b) => {
     if (b.status === 'retiré') return false
     if (filters.sector && b.sector !== filters.sector) return false
     if (filters.level && !matchesLevel(b.level, filters.level)) return false
@@ -37,17 +40,45 @@ export default function ClimberHome() {
   return (
     <div className="page">
       <Header
-        title="Les Blocs"
+        title={selectedGym ? selectedGym.name : 'Les Blocs'}
         rightAction={
-          <span className="header-date">{today}</span>
+          <button
+            className={`plan-toggle-btn ${showPlan ? 'plan-toggle-btn--active' : ''}`}
+            onClick={() => setShowPlan((v) => !v)}
+            title={showPlan ? 'Masquer le plan' : 'Afficher le plan'}
+          >
+            Plan
+          </button>
         }
       />
       <div className="page-content">
-        <BlocFilters filters={filters} onChange={setFilters} showMyStatus />
+
+        {/* Plan de la salle */}
+        {showPlan && (
+          <div className="floor-plan-section">
+            <GymFloorPlan
+              gym={selectedGym}
+              gymBlocs={gymBlocs}
+              statuses={statuses}
+              activeSector={filters.sector || null}
+              onSectorClick={handleSectorClick}
+            />
+          </div>
+        )}
+
+        {/* Filtres */}
+        <BlocFilters
+          filters={filters}
+          onChange={setFilters}
+          sectors={selectedGym?.sectors || ['A', 'B', 'C', 'D']}
+          showMyStatus
+        />
+
         <p className="count-label">
           {filtered.length} bloc{filtered.length !== 1 ? 's' : ''} disponible
           {filtered.length !== 1 ? 's' : ''}
         </p>
+
         <div className="bloc-list">
           {filtered.length === 0 ? (
             <div className="empty-state">

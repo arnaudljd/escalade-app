@@ -223,7 +223,7 @@ function LastAchievement({ blocs, statuses }) {
 export default function HomePage() {
   const {
     currentUser,
-    blocs,
+    gymBlocs,
     gyms,
     selectedGym,
     selectGym,
@@ -233,8 +233,8 @@ export default function HomePage() {
 
   const [showGymPicker, setShowGymPicker] = useState(false)
 
-  const statuses = userBlocStatuses[currentUser?.id] || {}
-  const activeBlocs = blocs.filter((b) => b.status === 'actif')
+  const statuses    = userBlocStatuses[currentUser?.id] || {}
+  const activeBlocs = gymBlocs.filter((b) => b.status === 'actif')
 
   const greeting = () => {
     const h = new Date().getHours()

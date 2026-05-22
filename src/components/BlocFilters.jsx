@@ -1,7 +1,6 @@
 const COLORS = ['Jaune', 'Rouge', 'Bleu', 'Vert', 'Orange', 'Violet', 'Blanc', 'Noir']
-const SECTORS = ['A', 'B', 'C', 'D']
 
-export default function BlocFilters({ filters, onChange, showMyStatus = false }) {
+export default function BlocFilters({ filters, onChange, sectors = ['A', 'B', 'C', 'D'], showMyStatus = false }) {
   const setFilter = (key, value) => {
     onChange({ ...filters, [key]: filters[key] === value ? '' : value })
   }
@@ -11,7 +10,7 @@ export default function BlocFilters({ filters, onChange, showMyStatus = false })
       <div className="filters-row">
         <span className="filter-label">Secteur</span>
         <div className="filter-chips">
-          {SECTORS.map((s) => (
+          {sectors.map((s) => (
             <button
               key={s}
               className={`chip ${filters.sector === s ? 'chip--active' : ''}`}

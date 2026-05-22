@@ -1,5 +1,6 @@
 import { useApp } from '../context/AppContext'
 import Header from '../components/Header'
+import GymFloorPlan from '../components/GymFloorPlan'
 import { getLevelColor, getLevelLabel } from '../data/mockData'
 
 /* ─── Helpers ─── */
@@ -26,7 +27,7 @@ const LEVEL_BANDS = [
 ]
 
 /* ─── Badge definitions ─── */
-function computeBadges(blocs, statuses) {
+function computeBadges(blocs, statuses, nbSectors = 4) {
   const active  = blocs.filter((b) => b.status === 'actif')
   const done    = active.filter((b) => statuses[b.id] === 'realise')
   const projets = active.filter((b) => statuses[b.id] === 'projet')
@@ -82,7 +83,7 @@ function computeBadges(blocs, statuses) {
       emoji: '🗺',
       label: 'Explorateur',
       desc: 'Réaliser dans tous les secteurs',
-      earned: sectors.length >= 4,
+      earned: sectors.length >= nbSectors,
     },
     {
       id: 'three_projets',
@@ -199,13 +200,24 @@ function LevelDistribution({ blocs, statuses }) {
   )
 }
 
-function SectorMap({ blocs, statuses }) {
+function SectorMap({ blocs, statuses, gym }) {
   const active  = blocs.filter((b) => b.status === 'actif')
-  const sectors = ['A', 'B', 'C', 'D']
+  const sectors = gym?.sectors || ['A', 'B', 'C', 'D']
 
   return (
     <div className="profile-section">
-      <span className="profile-section__title">Secteurs</span>
+      <span className="profile-section__title">Plan · {gym?.name}</span>
+
+      {/* Plan visuel SVG */}
+      <GymFloorPlan
+        gym={gym}
+        gymBlocs={active}
+        statuses={statuses}
+        activeSector={null}
+        onSectorClick={() => {}}
+      />
+
+      {/* Mini-stats par secteur */}
       <div className="sector-grid">
         {sectors.map((s) => {
           const total = active.filter((b) => b.sector === s).length
@@ -294,10 +306,10 @@ function RecentActivity({ blocs, statuses, navigate }) {
 
 /* ══ Page principale ══ */
 export default function ProfilePage() {
-  const { currentUser, blocs, selectedGym, userBlocStatuses, logout, navigate } = useApp()
+  const { currentUser, gymBlocs, selectedGym, userBlocStatuses, logout, navigate } = useApp()
 
   const statuses = userBlocStatuses[currentUser?.id] || {}
-  const active   = blocs.filter((b) => b.status === 'actif')
+  const active   = gymBlocs.filter((b) => b.status === 'actif')
 
   const done    = active.filter((b) => statuses[b.id] === 'realise')
   const projet  = active.filter((b) => statuses[b.id] === 'projet')
@@ -306,7 +318,7 @@ export default function ProfilePage() {
   const avgNum   = avgLevelNum(active, statuses)
   const level    = formatLevel(avgNum)
   const levelLbl = avgNum ? getLevelLabel(formatLevel(avgNum)) : null
-  const badges   = computeBadges(blocs, statuses)
+  const badges   = computeBadges(active, statuses, selectedGym?.sectors?.length || 4)
 
   return (
     <div className="page">
@@ -330,14 +342,14 @@ export default function ProfilePage() {
           done={done.length}
           projet={projet.length}
           a_faire={a_faire.length}
-          blocs={blocs}
+          blocs={gymBlocs}
         />
 
         {/* Distribution niveaux */}
         <LevelDistribution blocs={active} statuses={statuses} />
 
         {/* Secteurs */}
-        <SectorMap blocs={active} statuses={statuses} />
+        <SectorMap blocs={active} statuses={statuses} gym={selectedGym} />
 
         {/* Trophées */}
         <Trophees badges={badges} />
