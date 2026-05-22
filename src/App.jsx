@@ -7,6 +7,7 @@ import BlocDetail from './pages/BlocDetail'
 import StaffHome from './pages/StaffHome'
 import StaffBlocForm from './pages/StaffBlocForm'
 import HomePage from './pages/HomePage'
+import ProfilePage from './pages/ProfilePage'
 import BottomNav from './components/BottomNav'
 
 function AppContent({ navigate, pageState }) {
@@ -25,6 +26,8 @@ function AppContent({ navigate, pageState }) {
           return <MyBlocs />
         case 'bloc-detail':
           return <BlocDetail blocId={params?.blocId} />
+        case 'profile':
+          return <ProfilePage />
         case 'home':
         default:
           return <HomePage />
