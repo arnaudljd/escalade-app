@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, useEffect } from 'react'
-import { USERS, INITIAL_BLOCS, DEFAULT_USER_BLOC_STATUSES } from '../data/mockData'
+import { USERS, GYMS, INITIAL_BLOCS, DEFAULT_USER_BLOC_STATUSES } from '../data/mockData'
 
 const AppContext = createContext(null)
 
@@ -26,6 +26,21 @@ export function AppProvider({ children, navigate }) {
     }
     return INITIAL_BLOCS
   })
+
+  const [selectedGymId, setSelectedGymId] = useState(() => {
+    try {
+      const stored = localStorage.getItem('escalade_gym')
+      if (stored) return JSON.parse(stored)
+    } catch { /* ignore */ }
+    return GYMS[0].id
+  })
+
+  const selectedGym = GYMS.find((g) => g.id === selectedGymId) || GYMS[0]
+
+  const selectGym = (gymId) => {
+    setSelectedGymId(gymId)
+    localStorage.setItem('escalade_gym', JSON.stringify(gymId))
+  }
 
   const [userBlocStatuses, setUserBlocStatuses] = useState(() => {
     try {
@@ -106,6 +121,9 @@ export function AppProvider({ children, navigate }) {
         currentUser,
         blocs,
         userBlocStatuses,
+        gyms: GYMS,
+        selectedGym,
+        selectGym,
         login,
         logout,
         updateBlocStatus,

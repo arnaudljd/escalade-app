@@ -10,7 +10,7 @@ export default function LoginPage() {
     if (user?.role === 'staff') {
       navigate('staff-home')
     } else {
-      navigate('climber-home')
+      navigate('home')
     }
   }
 

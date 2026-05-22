@@ -1,3 +1,58 @@
+export const GYMS = [
+  {
+    id: 'gym1',
+    name: 'Arkose Nation',
+    city: 'Paris 11e',
+    address: '211 Rue de Charonne',
+    distance: '0.8 km',
+    activeBlocs: 10,
+    sectors: ['A', 'B', 'C', 'D'],
+    levels: '3 → 7b',
+    tag: 'Tous niveaux',
+    emoji: '🏟',
+    openUntil: '23h',
+  },
+  {
+    id: 'gym2',
+    name: "Block'Out Croissy",
+    city: 'Croissy-Beaubourg',
+    address: '10 Rue du Pré Launay',
+    distance: '12 km',
+    activeBlocs: 8,
+    sectors: ['A', 'B', 'C'],
+    levels: '4a → 7a',
+    tag: 'Intermédiaire',
+    emoji: '🧱',
+    openUntil: '22h',
+  },
+  {
+    id: 'gym3',
+    name: "Vertical'Art Pigalle",
+    city: 'Paris 9e',
+    address: '151 Rue Lepic',
+    distance: '3.2 km',
+    activeBlocs: 15,
+    sectors: ['A', 'B', 'C', 'D', 'E'],
+    levels: '3 → 8a',
+    tag: 'Expert',
+    emoji: '⛰',
+    openUntil: '23h',
+  },
+  {
+    id: 'gym4',
+    name: 'Climb Up Bordeaux',
+    city: 'Bordeaux',
+    address: '8 Rue de la Vieille Tour',
+    distance: '580 km',
+    activeBlocs: 12,
+    sectors: ['A', 'B', 'C', 'D'],
+    levels: '3 → 7b+',
+    tag: 'Tous niveaux',
+    emoji: '🏔',
+    openUntil: '22h30',
+  },
+]
+
 export const USERS = [
   { id: 'u1', name: 'Thomas G.', role: 'climber', avatar: '🧗' },
   { id: 'u2', name: 'Sarah M.', role: 'climber', avatar: '🧗‍♀️' },
@@ -142,10 +197,20 @@ export const DEFAULT_USER_BLOC_STATUSES = {
 
 export function getLevelColor(level) {
   const n = parseFloat(level)
-  if (n <= 4) return '#3fb950'
-  if (n <= 5) return '#58a6ff'
-  if (n <= 6) return '#d29922'
-  return '#f85149'
+  if (n <= 4)  return '#34c759'  // vert  — facile
+  if (n <= 5)  return '#30b0de'  // bleu  — inter
+  if (n <= 6)  return '#ff9f0a'  // amber — avancé
+  if (n <= 7)  return '#ff6b40'  // coral — expert
+  return '#ff453a'               // rouge — élite
+}
+
+export function getLevelLabel(level) {
+  const n = parseFloat(level)
+  if (n <= 4)  return 'Facile'
+  if (n <= 5)  return 'Intermédiaire'
+  if (n <= 6)  return 'Avancé'
+  if (n <= 7)  return 'Expert'
+  return 'Élite'
 }
 
 export function getColorDot(colorName) {

@@ -32,9 +32,10 @@ export default function BottomNav({ activePage, navigate }) {
   if (!currentUser) return null
 
   const climberTabs = [
-    { id: 'climber-home', label: 'Blocs', icon: '⛰' },
+    { id: 'home',         label: 'Accueil',   icon: '⌂' },
+    { id: 'climber-home', label: 'Blocs',     icon: '⛰' },
     { id: 'my-blocs',     label: 'Mes blocs', icon: '◎' },
-    { id: 'profile',      label: 'Profil', icon: '○' },
+    { id: 'profile',      label: 'Profil',    icon: '○' },
   ]
 
   const staffTabs = [

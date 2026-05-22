@@ -6,6 +6,7 @@ import MyBlocs from './pages/MyBlocs'
 import BlocDetail from './pages/BlocDetail'
 import StaffHome from './pages/StaffHome'
 import StaffBlocForm from './pages/StaffBlocForm'
+import HomePage from './pages/HomePage'
 import BottomNav from './components/BottomNav'
 
 function AppContent({ navigate, pageState }) {
@@ -18,13 +19,15 @@ function AppContent({ navigate, pageState }) {
   const renderPage = () => {
     if (currentUser.role === 'climber') {
       switch (page) {
+        case 'climber-home':
+          return <ClimberHome />
         case 'my-blocs':
           return <MyBlocs />
         case 'bloc-detail':
           return <BlocDetail blocId={params?.blocId} />
-        case 'climber-home':
+        case 'home':
         default:
-          return <ClimberHome />
+          return <HomePage />
       }
     }
 
@@ -50,7 +53,7 @@ function AppContent({ navigate, pageState }) {
 }
 
 export default function App() {
-  const [pageState, setPageState] = useState({ page: 'climber-home', params: {} })
+  const [pageState, setPageState] = useState({ page: 'home', params: {} })
 
   const navigate = (page, params = {}) => {
     setPageState({ page, params })
