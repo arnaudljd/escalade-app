@@ -4,14 +4,14 @@ import Header from '../components/Header'
 import BlocCard from '../components/BlocCard'
 
 export default function MyBlocs() {
-  const { gymBlocs, selectedGym, currentUser, userBlocStatuses, navigate } = useApp()
+  const { blocs, currentUser, userBlocStatuses, navigate } = useApp()
   const [openSection, setOpenSection] = useState({ realise: true, projet: true, a_faire: true })
 
   const myStatuses = userBlocStatuses[currentUser?.id] || {}
 
-  const realise = gymBlocs.filter((b) => myStatuses[b.id] === 'realise')
-  const projet  = gymBlocs.filter((b) => myStatuses[b.id] === 'projet')
-  const a_faire = gymBlocs.filter((b) => myStatuses[b.id] === 'a_faire')
+  const realise = blocs.filter((b) => myStatuses[b.id] === 'realise')
+  const projet  = blocs.filter((b) => myStatuses[b.id] === 'projet')
+  const a_faire = blocs.filter((b) => myStatuses[b.id] === 'a_faire')
 
   const toggle = (key) => setOpenSection((prev) => ({ ...prev, [key]: !prev[key] }))
 
@@ -50,7 +50,7 @@ export default function MyBlocs() {
 
   return (
     <div className="page">
-      <Header title={selectedGym ? `Mes Blocs · ${selectedGym.name}` : 'Mes Blocs'} />
+      <Header title="Mes Blocs" />
       <div className="page-content">
         <div className="stats-row">
           <div className="stat-item">
