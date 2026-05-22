@@ -1,0 +1,19 @@
+{
+  "name": "Bloc - App Escalade",
+  "short_name": "Bloc",
+  "description": "Application de gestion de blocs pour salles d'escalade",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0d1117",
+  "theme_color": "#0d1117",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any",
+      "purpose": "any maskable"
+    }
+  ]
+}
