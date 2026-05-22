@@ -46,19 +46,18 @@ function statusColor(pct, isActive) {
 ══════════════════════════════════════════════════════════ */
 const PLANS = {
 
-  /* ─── Arkose Nation ─────────────────────────────────────────
-     4 secteurs (A Dalle / B Déversant / C Dièdre / D Arête)
-     Aile service sur la droite (accueil + vestiaires)
+  /* ─── CD Batignolles ────────────────────────────────────────
+     4 secteurs · aile accueil + vestiaires sur la droite
   ─────────────────────────────────────────────────────────── */
   gym1: {
     viewBox: '0 0 244 158',
     outer: '8,8 200,8 200,22 236,22 236,150 8,150',
     walls: [
-      [104, 8,  104, 82],   // A / B
-      [8,   82, 200, 82],   // haut / bas
-      [52,  82,  52, 150],  // C / D
-      [200, 22, 200, 150],  // principal / service
-      [200, 82, 236, 82],   // accueil / vestiaires
+      [104, 8,  104, 82],
+      [8,   82, 200, 82],
+      [52,  82,  52, 150],
+      [200, 22, 200, 150],
+      [200, 82, 236, 82],
     ],
     sectors: [
       {
@@ -74,26 +73,26 @@ const PLANS = {
         climbFaces: [[104,8,200,8],[200,8,200,82]],
       },
       {
-        id: 'C', name: 'Dièdre',
+        id: 'C', name: 'Volume',
         poly: '8,82 52,82 52,150 8,150',
         cx: 30, cy: 116,
         climbFaces: [[8,82,8,150],[8,150,52,150]],
       },
       {
-        id: 'D', name: 'Arête',
+        id: 'D', name: 'Cave',
         poly: '52,82 200,82 200,150 52,150',
         cx: 126, cy: 116,
         climbFaces: [[200,82,200,150],[52,150,200,150]],
       },
     ],
     specials: [
-      { poly: '200,22 236,22 236,82 200,82',   label: 'Accueil',    cx: 218, cy: 52  },
-      { poly: '200,82 236,82 236,150 200,150',  label: 'Vestiaires', cx: 218, cy: 116, rotate: -90 },
+      { poly: '200,22 236,22 236,82 200,82',  label: 'Accueil',    cx: 218, cy: 52  },
+      { poly: '200,82 236,82 236,150 200,150', label: 'Vestiaires', cx: 218, cy: 116, rotate: -90 },
     ],
     entrance: { x: 126, y: 150, width: 34 },
   },
 
-  /* ─── Block'Out Croissy ─────────────────────────────────────
+  /* ─── CD Pont de Neuilly ────────────────────────────────────
      3 secteurs en travées parallèles avec façade inclinée
   ─────────────────────────────────────────────────────────── */
   gym2: {
@@ -105,13 +104,13 @@ const PLANS = {
     ],
     sectors: [
       {
-        id: 'A', name: 'Mur Bloc',
+        id: 'A', name: 'Initiation',
         poly: '8,22 48,8 86,8 86,150 8,150',
         cx: 47, cy: 80,
         climbFaces: [[8,22,48,8],[48,8,86,8],[8,22,8,150]],
       },
       {
-        id: 'B', name: 'Déversant',
+        id: 'B', name: 'Compétition',
         poly: '86,8 164,8 164,150 86,150',
         cx: 125, cy: 79,
         climbFaces: [[86,8,164,8],[86,8,86,150],[164,8,164,150]],
@@ -127,8 +126,9 @@ const PLANS = {
     entrance: { x: 125, y: 150, width: 32 },
   },
 
-  /* ─── Vertical'Art Pigalle ──────────────────────────────────
-     5 secteurs : A grande cave à gauche, B/C/D/E sur la droite
+  /* ─── CD Canal Saint-Martin ─────────────────────────────────
+     5 secteurs · grande cave + spraywall + compétition
+     55 rue de Meaux, Paris 19e · 1 400 m² · 200+ blocs
   ─────────────────────────────────────────────────────────── */
   gym3: {
     viewBox: '0 0 244 158',
@@ -147,13 +147,13 @@ const PLANS = {
         climbFaces: [[8,8,74,8],[8,8,8,150],[8,150,74,150]],
       },
       {
-        id: 'B', name: 'Dalle',
+        id: 'B', name: 'Spraywall',
         poly: '74,8 158,8 158,76 74,76',
         cx: 116, cy: 42,
         climbFaces: [[74,8,158,8],[158,8,158,76]],
       },
       {
-        id: 'C', name: 'Arête',
+        id: 'C', name: 'Compétition',
         poly: '158,8 236,8 236,76 158,76',
         cx: 197, cy: 42,
         climbFaces: [[158,8,236,8],[236,8,236,76]],
@@ -175,8 +175,8 @@ const PLANS = {
     entrance: { x: 155, y: 150, width: 30 },
   },
 
-  /* ─── Climb Up Bordeaux ─────────────────────────────────────
-     4 secteurs, bas de bâtiment avec coins biseautés
+  /* ─── CD Bastille ───────────────────────────────────────────
+     4 secteurs · bâtiment avec coins biseautés
   ─────────────────────────────────────────────────────────── */
   gym4: {
     viewBox: '0 0 244 158',
@@ -187,25 +187,25 @@ const PLANS = {
     ],
     sectors: [
       {
-        id: 'A', name: 'Initiation',
+        id: 'A', name: 'Dalle',
         poly: '8,8 122,8 122,80 8,80',
         cx: 65, cy: 44,
         climbFaces: [[8,8,122,8],[8,8,8,80]],
       },
       {
-        id: 'B', name: 'Compétition',
+        id: 'B', name: 'Déversant',
         poly: '122,8 236,8 236,80 122,80',
         cx: 179, cy: 44,
         climbFaces: [[122,8,236,8],[236,8,236,80]],
       },
       {
-        id: 'C', name: 'Traverse',
+        id: 'C', name: 'Volume',
         poly: '8,80 122,80 122,150 44,150 8,132',
         cx: 63, cy: 112,
         climbFaces: [[8,80,8,132],[8,132,44,150],[44,150,122,150]],
       },
       {
-        id: 'D', name: 'Bloc Noir',
+        id: 'D', name: 'Cave',
         poly: '122,80 236,80 236,132 200,150 122,150',
         cx: 180, cy: 112,
         climbFaces: [[236,80,236,132],[236,132,200,150],[122,150,200,150]],

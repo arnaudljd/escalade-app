@@ -1,95 +1,59 @@
 export const GYMS = [
   {
     id: 'gym1',
-    name: 'Arkose Nation',
-    city: 'Paris 11e',
-    address: '211 Rue de Charonne',
-    distance: '0.8 km',
+    name: 'CD Batignolles',
+    fullName: 'Climbing District Batignolles',
+    city: 'Paris 17e',
+    address: '69 Rue Mstislav Rostropovitch',
+    distance: '1.2 km',
     activeBlocs: 10,
     sectors: ['A', 'B', 'C', 'D'],
-    levels: '3 → 7b',
+    levels: '3 → 7b+',
     tag: 'Tous niveaux',
-    emoji: '🏟',
+    emoji: '🏙',
     openUntil: '23h',
-    floorPlan: {
-      viewBox: '0 0 100 72',
-      zones: [
-        { sector: 'A', x: 2,  y: 2,  w: 46, h: 31, name: 'Dalle' },
-        { sector: 'B', x: 52, y: 2,  w: 46, h: 31, name: 'Déversant' },
-        { sector: 'C', x: 2,  y: 37, w: 46, h: 29, name: 'Dièdre' },
-        { sector: 'D', x: 52, y: 37, w: 46, h: 29, name: 'Arête' },
-      ],
-      entrance: { x: 48, y: 67, label: 'Entrée' },
-    },
   },
   {
     id: 'gym2',
-    name: "Block'Out Croissy",
-    city: 'Croissy-Beaubourg',
-    address: '10 Rue du Pré Launay',
-    distance: '12 km',
+    name: 'CD Pont de Neuilly',
+    fullName: 'Climbing District Pont de Neuilly',
+    city: 'Neuilly-sur-Seine',
+    address: '2 Av. de Madrid',
+    distance: '4.5 km',
     activeBlocs: 8,
     sectors: ['A', 'B', 'C'],
-    levels: '4a → 7a',
-    tag: 'Intermédiaire',
-    emoji: '🧱',
-    openUntil: '22h',
-    floorPlan: {
-      viewBox: '0 0 100 72',
-      zones: [
-        { sector: 'A', x: 2,  y: 2, w: 30, h: 64, name: 'Mur Bloc' },
-        { sector: 'B', x: 36, y: 2, w: 28, h: 64, name: 'Déversant' },
-        { sector: 'C', x: 68, y: 2, w: 30, h: 64, name: 'Toit' },
-      ],
-      entrance: { x: 15, y: 67, label: 'Entrée' },
-    },
+    levels: '3 → 7a+',
+    tag: 'Débutant & Inter.',
+    emoji: '🌉',
+    openUntil: '22h30',
   },
   {
     id: 'gym3',
-    name: "Vertical'Art Pigalle",
-    city: 'Paris 9e',
-    address: '151 Rue Lepic',
-    distance: '3.2 km',
+    name: 'CD Canal Saint-Martin',
+    fullName: 'Climbing District Canal Saint-Martin',
+    city: 'Paris 19e',
+    address: '55 Rue de Meaux',
+    distance: '3.8 km',
     activeBlocs: 15,
     sectors: ['A', 'B', 'C', 'D', 'E'],
     levels: '3 → 8a',
     tag: 'Expert',
-    emoji: '⛰',
-    openUntil: '23h',
-    floorPlan: {
-      viewBox: '0 0 100 72',
-      zones: [
-        { sector: 'A', x: 2,  y: 2,  w: 28, h: 64, name: 'Cave' },
-        { sector: 'B', x: 34, y: 2,  w: 30, h: 30, name: 'Dalle' },
-        { sector: 'C', x: 68, y: 2,  w: 30, h: 30, name: 'Arête' },
-        { sector: 'D', x: 34, y: 36, w: 30, h: 30, name: 'Déversant' },
-        { sector: 'E', x: 68, y: 36, w: 30, h: 30, name: 'Toit Expert' },
-      ],
-      entrance: { x: 50, y: 67, label: 'Entrée' },
-    },
+    emoji: '🌊',
+    openUntil: '00h',
   },
   {
     id: 'gym4',
-    name: 'Climb Up Bordeaux',
-    city: 'Bordeaux',
-    address: '8 Rue de la Vieille Tour',
-    distance: '580 km',
+    name: 'CD Bastille',
+    fullName: 'Climbing District Bastille',
+    city: 'Paris 12e',
+    address: '37 Rue de Cîteaux',
+    distance: '2.1 km',
     activeBlocs: 12,
     sectors: ['A', 'B', 'C', 'D'],
-    levels: '3 → 7b+',
+    levels: '3 → 7c',
     tag: 'Tous niveaux',
-    emoji: '🏔',
-    openUntil: '22h30',
-    floorPlan: {
-      viewBox: '0 0 100 72',
-      zones: [
-        { sector: 'A', x: 2,  y: 2,  w: 46, h: 31, name: 'Initiation' },
-        { sector: 'B', x: 52, y: 2,  w: 46, h: 31, name: 'Compétition' },
-        { sector: 'C', x: 2,  y: 37, w: 46, h: 29, name: 'Traverse' },
-        { sector: 'D', x: 52, y: 37, w: 46, h: 29, name: 'Bloc Noir' },
-      ],
-      entrance: { x: 48, y: 67, label: 'Entrée' },
-    },
+    emoji: '⚡',
+    openUntil: '23h',
   },
 ]
 
@@ -100,7 +64,7 @@ export const USERS = [
 ]
 
 export const INITIAL_BLOCS = [
-  /* ── Arkose Nation (gym1) ── */
+  /* ── CD Batignolles (gym1) ── */
   { id: 'b1',  gymId: 'gym1', name: 'Le Toit Rouge',         color: 'Rouge',  sector: 'A', level: '6b',  status: 'actif',  createdAt: '2024-03-01', demoVideo: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ' },
   { id: 'b2',  gymId: 'gym1', name: 'La Traversée Jaune',    color: 'Jaune',  sector: 'B', level: '5a',  status: 'actif',  createdAt: '2024-03-05', demoVideo: null },
   { id: 'b3',  gymId: 'gym1', name: 'La Dalle Bleue',        color: 'Bleu',   sector: 'A', level: '4b',  status: 'actif',  createdAt: '2024-03-10', demoVideo: null },
@@ -114,7 +78,7 @@ export const INITIAL_BLOCS = [
   { id: 'b11', gymId: 'gym1', name: 'Le Surplomb Vert',      color: 'Vert',   sector: 'B', level: '7b',  status: 'retiré', createdAt: '2024-02-10', demoVideo: null },
   { id: 'b12', gymId: 'gym1', name: "L'Horizontale Orange",  color: 'Orange', sector: 'D', level: '3',   status: 'retiré', createdAt: '2024-02-15', demoVideo: null },
 
-  /* ── Block'Out Croissy (gym2) ── */
+  /* ── CD Pont de Neuilly (gym2) ── */
   { id: 'g2b1', gymId: 'gym2', name: 'Le Bombé Orange',      color: 'Orange', sector: 'A', level: '5c',  status: 'actif',  createdAt: '2024-03-02', demoVideo: null },
   { id: 'g2b2', gymId: 'gym2', name: 'La Dalle Verte',       color: 'Vert',   sector: 'A', level: '4a',  status: 'actif',  createdAt: '2024-03-06', demoVideo: null },
   { id: 'g2b3', gymId: 'gym2', name: "L'Overhang Bleu",      color: 'Bleu',   sector: 'B', level: '6c',  status: 'actif',  createdAt: '2024-03-08', demoVideo: null },
@@ -124,7 +88,7 @@ export const INITIAL_BLOCS = [
   { id: 'g2b7', gymId: 'gym2', name: 'Le Toit Blanc',        color: 'Blanc',  sector: 'C', level: '7b',  status: 'actif',  createdAt: '2024-03-19', demoVideo: null },
   { id: 'g2b8', gymId: 'gym2', name: 'La Fissure Noire',     color: 'Noir',   sector: 'A', level: '6b+', status: 'actif',  createdAt: '2024-03-21', demoVideo: null },
 
-  /* ── Vertical'Art Pigalle (gym3) ── */
+  /* ── CD Canal Saint-Martin (gym3) ── */
   { id: 'g3b1',  gymId: 'gym3', name: 'Le Dièdre Bleu',      color: 'Bleu',   sector: 'A', level: '4c',  status: 'actif',  createdAt: '2024-03-01', demoVideo: null },
   { id: 'g3b2',  gymId: 'gym3', name: 'La Dalle Jaune',      color: 'Jaune',  sector: 'B', level: '3',   status: 'actif',  createdAt: '2024-03-03', demoVideo: null },
   { id: 'g3b3',  gymId: 'gym3', name: "L'Overhang Violet",   color: 'Violet', sector: 'C', level: '7a+', status: 'actif',  createdAt: '2024-03-05', demoVideo: null },
@@ -141,7 +105,7 @@ export const INITIAL_BLOCS = [
   { id: 'g3b14', gymId: 'gym3', name: 'Le Bombé Orange',     color: 'Orange', sector: 'D', level: '5b',  status: 'actif',  createdAt: '2024-03-27', demoVideo: null },
   { id: 'g3b15', gymId: 'gym3', name: "L'Horizontale Noire", color: 'Noir',   sector: 'E', level: '7a',  status: 'actif',  createdAt: '2024-03-29', demoVideo: null },
 
-  /* ── Climb Up Bordeaux (gym4) ── */
+  /* ── CD Bastille (gym4) ── */
   { id: 'g4b1',  gymId: 'gym4', name: 'Le Toit Bleu',        color: 'Bleu',   sector: 'A', level: '6a+', status: 'actif',  createdAt: '2024-03-02', demoVideo: null },
   { id: 'g4b2',  gymId: 'gym4', name: 'La Dalle Orange',     color: 'Orange', sector: 'B', level: '4a',  status: 'actif',  createdAt: '2024-03-04', demoVideo: null },
   { id: 'g4b3',  gymId: 'gym4', name: 'Le Bombé Rouge',      color: 'Rouge',  sector: 'C', level: '5c',  status: 'actif',  createdAt: '2024-03-06', demoVideo: null },
