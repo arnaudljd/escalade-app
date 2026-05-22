@@ -39,12 +39,18 @@ export default function BlocCard({ bloc, userStatus, onClick, rightAction }) {
           >
             {bloc.level}
           </span>
+          {bloc.style && (
+            <span className="style-chip">{bloc.style}</span>
+          )}
           {userStatus && <StatusBadge status={userStatus} />}
           {!userStatus && isRetired && <StatusBadge status="retiré" />}
         </div>
       </div>
 
       <div className="bloc-card__right" onClick={(e) => e.stopPropagation()}>
+        {bloc.communityStats && (
+          <span className="community-count">{bloc.communityStats.realise} ✓</span>
+        )}
         {rightAction || <span className="chevron">›</span>}
       </div>
     </div>
